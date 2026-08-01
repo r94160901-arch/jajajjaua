@@ -1,0 +1,1852 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Timeless Vow – Dream Wedding Planning</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+    <style>
+        /* ───────────── RESET & BASE ───────────── */
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --ivory: #FAF3F0;
+            --rose-gold: #E8B4B8;
+            --rose-gold-dark: #D49A9E;
+            --mauve: #8B5A6B;
+            --mauve-light: #A87A8A;
+            --bg: #FCF8F6;
+            --text: #3D2C33;
+            --text-muted: #7A6A72;
+            --white: #FFFFFF;
+            --shadow: 0 10px 50px rgba(139, 90, 107, 0.12);
+            --font-serif: 'Playfair Display', serif;
+            --font-cursive: 'Great Vibes', cursive;
+            --font-sans: 'Inter', sans-serif;
+            --transition: 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            overflow-x: hidden;
+            cursor: default;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 30px;
+        }
+
+        /* ───────────── SCROLLBAR ───────────── */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--ivory);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--rose-gold);
+            border-radius: 10px;
+        }
+
+        /* ───────────── CURSOR PETALS ───────────── */
+        #petal-container {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .petal {
+            position: absolute;
+            font-size: 1.2rem;
+            opacity: 0;
+            animation: floatPetal 3s ease-out forwards;
+            pointer-events: none;
+        }
+
+        @keyframes floatPetal {
+            0% {
+                opacity: 1;
+                transform: translate(0, 0) rotate(0deg) scale(0.5);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(var(--tx), var(--ty)) rotate(720deg) scale(1.2);
+            }
+        }
+
+        /* ───────────── UTILITY ───────────── */
+        .section-title {
+            font-family: var(--font-cursive);
+            font-size: clamp(2.6rem, 5vw, 4.2rem);
+            font-weight: 400;
+            color: var(--mauve);
+            margin-bottom: 4px;
+        }
+        .section-subtitle {
+            font-family: var(--font-serif);
+            font-size: clamp(1.8rem, 3vw, 2.6rem);
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 8px;
+        }
+        .section-desc {
+            font-size: 1.05rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin-bottom: 40px;
+            font-weight: 300;
+        }
+        .rose-line {
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--rose-gold), var(--mauve), var(--rose-gold));
+            border-radius: 4px;
+            margin: 10px 0 25px 0;
+        }
+        .text-rose {
+            color: var(--rose-gold-dark);
+        }
+        .text-mauve {
+            color: var(--mauve);
+        }
+
+        /* ───────────── BUTTONS ───────────── */
+        .btn-primary {
+            display: inline-block;
+            padding: 16px 48px;
+            background: linear-gradient(135deg, var(--rose-gold), var(--mauve));
+            color: var(--white);
+            font-weight: 500;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            border-radius: 50px;
+            box-shadow: 0 4px 30px rgba(232, 180, 184, 0.3);
+            font-family: var(--font-sans);
+        }
+        .btn-primary:hover {
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: 0 12px 50px rgba(232, 180, 184, 0.4);
+        }
+
+        .btn-outline {
+            display: inline-block;
+            padding: 14px 44px;
+            background: transparent;
+            color: var(--mauve);
+            border: 1.5px solid var(--rose-gold);
+            font-weight: 500;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: var(--transition);
+            border-radius: 50px;
+            font-family: var(--font-sans);
+        }
+        .btn-outline:hover {
+            background: var(--rose-gold);
+            color: var(--white);
+            transform: translateY(-3px);
+        }
+
+        /* ───────────── NAVIGATION ───────────── */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 18px 0;
+            transition: var(--transition);
+            background: transparent;
+        }
+        nav.scrolled {
+            background: rgba(252, 248, 246, 0.92);
+            backdrop-filter: blur(14px);
+            padding: 10px 0;
+            box-shadow: 0 4px 30px rgba(139, 90, 107, 0.06);
+        }
+        .nav-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-family: var(--font-cursive);
+            font-size: 1.8rem;
+            color: var(--mauve);
+            letter-spacing: 1px;
+        }
+        .logo span {
+            color: var(--rose-gold-dark);
+        }
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+            font-size: 0.8rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            align-items: center;
+        }
+        .nav-links a {
+            position: relative;
+            transition: color 0.3s;
+            color: var(--text-muted);
+        }
+        .nav-links a:hover {
+            color: var(--mauve);
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0%;
+            height: 2px;
+            background: var(--rose-gold);
+            transition: width 0.4s ease;
+        }
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        .nav-links .btn-primary {
+            padding: 8px 24px;
+            font-size: 0.7rem;
+        }
+        .nav-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+        .nav-toggle span {
+            display: block;
+            width: 26px;
+            height: 2px;
+            background: var(--mauve);
+            transition: var(--transition);
+            border-radius: 4px;
+        }
+
+        /* ───────────── HERO ───────────── */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            padding: 100px 0 60px 0;
+        }
+        .hero-video {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.45) saturate(0.7);
+            z-index: 0;
+        }
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(250, 243, 240, 0.15), rgba(139, 90, 107, 0.2));
+            z-index: 1;
+        }
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 900px;
+            padding: 0 20px;
+        }
+        .hero-content .tag {
+            font-family: var(--font-serif);
+            font-size: 1rem;
+            font-style: italic;
+            color: var(--rose-gold);
+            letter-spacing: 4px;
+            margin-bottom: 10px;
+        }
+        .hero-content h1 {
+            font-family: var(--font-cursive);
+            font-size: clamp(3.2rem, 9vw, 6.5rem);
+            color: var(--white);
+            font-weight: 400;
+            line-height: 1.1;
+            text-shadow: 0 4px 40px rgba(0, 0, 0, 0.2);
+        }
+        .hero-content h1 .highlight {
+            color: var(--rose-gold);
+        }
+        .hero-content .sub-text {
+            font-family: var(--font-serif);
+            font-size: clamp(1rem, 2vw, 1.4rem);
+            color: rgba(255, 255, 255, 0.7);
+            font-style: italic;
+            margin: 8px 0 20px 0;
+            letter-spacing: 3px;
+        }
+
+        /* Countdown */
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+        .countdown .cd-item {
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 16px 28px;
+            border-radius: 12px;
+            min-width: 80px;
+            text-align: center;
+        }
+        .countdown .cd-item .num {
+            font-family: var(--font-serif);
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: var(--rose-gold);
+            display: block;
+            line-height: 1;
+        }
+        .countdown .cd-item .label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: rgba(255, 255, 255, 0.5);
+        }
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+        .hero-buttons .btn-primary {
+            background: linear-gradient(135deg, var(--rose-gold), var(--mauve));
+        }
+        .hero-buttons .btn-outline {
+            border-color: rgba(255, 255, 255, 0.3);
+            color: var(--white);
+        }
+        .hero-buttons .btn-outline:hover {
+            background: var(--white);
+            color: var(--mauve);
+            border-color: var(--white);
+        }
+
+        /* ───────────── LOVE STORY SECTION ───────────── */
+        .love-story {
+            padding: 80px 0 60px 0;
+            text-align: center;
+        }
+        .love-story-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        .love-card {
+            padding: 30px 20px;
+            background: var(--white);
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 1px solid rgba(232, 180, 184, 0.15);
+        }
+        .love-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 60px rgba(139, 90, 107, 0.12);
+        }
+        .love-card .emoji {
+            font-size: 2.8rem;
+            display: block;
+            margin-bottom: 10px;
+        }
+        .love-card h4 {
+            font-family: var(--font-serif);
+            font-size: 1.1rem;
+            color: var(--mauve);
+        }
+        .love-card p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        /* ───────────── ABOUT ───────────── */
+        .about {
+            padding: 80px 0;
+        }
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+        .about-image {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        .about-image img {
+            width: 100%;
+            height: 450px;
+            object-fit: cover;
+        }
+        .about-image .floating-badge {
+            position: absolute;
+            bottom: -20px;
+            right: -20px;
+            background: var(--white);
+            padding: 20px 30px;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            border-left: 4px solid var(--rose-gold);
+        }
+        .about-image .floating-badge span {
+            font-family: var(--font-cursive);
+            font-size: 1.6rem;
+            color: var(--mauve);
+        }
+        .about-text h3 {
+            font-family: var(--font-cursive);
+            font-size: 2.6rem;
+            color: var(--mauve);
+            font-weight: 400;
+        }
+        .about-text h2 {
+            font-family: var(--font-serif);
+            font-size: 2.2rem;
+            font-weight: 600;
+            margin: 4px 0 12px 0;
+        }
+        .about-text p {
+            color: var(--text-muted);
+            margin: 16px 0;
+        }
+        .about-values {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 16px;
+        }
+        .about-values .val {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.9rem;
+        }
+        .about-values .val .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--rose-gold);
+        }
+
+        /* ───────────── SERVICES (Horizontal Timeline) ───────────── */
+        .services {
+            padding: 80px 0;
+            background: var(--white);
+        }
+        .services-header {
+            text-align: center;
+        }
+        .services-header .rose-line {
+            margin: 10px auto 25px auto;
+        }
+        .services-header .section-desc {
+            margin: 0 auto 40px auto;
+        }
+
+        .timeline-horizontal {
+            display: flex;
+            overflow-x: auto;
+            gap: 24px;
+            padding: 20px 4px 40px 4px;
+            scroll-snap-type: x mandatory;
+            -webkit-overflow-scrolling: touch;
+        }
+        .timeline-horizontal::-webkit-scrollbar {
+            height: 6px;
+        }
+        .timeline-horizontal::-webkit-scrollbar-track {
+            background: var(--ivory);
+            border-radius: 10px;
+        }
+        .timeline-horizontal::-webkit-scrollbar-thumb {
+            background: var(--rose-gold);
+            border-radius: 10px;
+        }
+
+        .tl-h-item {
+            min-width: 200px;
+            max-width: 220px;
+            scroll-snap-align: start;
+            background: var(--bg);
+            padding: 24px 20px;
+            border-radius: 16px;
+            text-align: center;
+            border: 1px solid rgba(232, 180, 184, 0.2);
+            transition: var(--transition);
+            flex-shrink: 0;
+        }
+        .tl-h-item:hover {
+            transform: translateY(-6px);
+            border-color: var(--rose-gold);
+            box-shadow: var(--shadow);
+        }
+        .tl-h-item .icon {
+            font-size: 2.4rem;
+            display: block;
+            margin-bottom: 8px;
+        }
+        .tl-h-item .step {
+            font-size: 0.7rem;
+            color: var(--rose-gold-dark);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+        }
+        .tl-h-item h4 {
+            font-family: var(--font-serif);
+            font-size: 1rem;
+            color: var(--mauve);
+            margin: 4px 0;
+        }
+        .tl-h-item p {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        /* ───────────── GALLERY (Storybook) ───────────── */
+        .gallery {
+            padding: 80px 0;
+        }
+        .gallery-storybook {
+            display: grid;
+            grid-template-columns: 1.4fr 0.8fr;
+            gap: 24px;
+            min-height: 500px;
+        }
+        .gallery-feature {
+            border-radius: 16px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: var(--shadow);
+        }
+        .gallery-feature img {
+            width: 100%;
+            height: 100%;
+            min-height: 400px;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+        .gallery-feature .caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 20px 30px;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.4));
+            color: var(--white);
+        }
+        .gallery-feature .caption h4 {
+            font-family: var(--font-serif);
+            font-size: 1.4rem;
+        }
+        .gallery-feature .caption p {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        .gallery-thumbs {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            max-height: 500px;
+            overflow-y: auto;
+            padding-right: 8px;
+        }
+        .gallery-thumbs::-webkit-scrollbar {
+            width: 4px;
+        }
+        .gallery-thumbs::-webkit-scrollbar-thumb {
+            background: var(--rose-gold);
+            border-radius: 10px;
+        }
+
+        .gallery-thumbs .thumb {
+            border-radius: 12px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 2px solid transparent;
+            flex-shrink: 0;
+            height: 100px;
+        }
+        .gallery-thumbs .thumb:hover,
+        .gallery-thumbs .thumb.active {
+            border-color: var(--rose-gold);
+            transform: scale(1.02);
+        }
+        .gallery-thumbs .thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* ───────────── PACKAGES ───────────── */
+        .packages {
+            padding: 80px 0;
+            background: var(--white);
+        }
+        .packages-header {
+            text-align: center;
+        }
+        .packages-header .rose-line {
+            margin: 10px auto 25px auto;
+        }
+
+        .packages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 30px;
+            margin-top: 20px;
+        }
+        .package-card {
+            padding: 36px 28px;
+            background: var(--bg);
+            border-radius: 16px;
+            text-align: center;
+            border: 1px solid rgba(232, 180, 184, 0.15);
+            transition: var(--transition);
+            position: relative;
+        }
+        .package-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow);
+            border-color: var(--rose-gold);
+        }
+        .package-card .name {
+            font-family: var(--font-cursive);
+            font-size: 2rem;
+            color: var(--mauve);
+        }
+        .package-card .price {
+            font-family: var(--font-serif);
+            font-size: 2.4rem;
+            font-weight: 700;
+            color: var(--text);
+            margin: 8px 0;
+        }
+        .package-card .price small {
+            font-size: 1rem;
+            font-weight: 400;
+            color: var(--text-muted);
+        }
+        .package-card ul {
+            list-style: none;
+            margin: 16px 0;
+            text-align: left;
+        }
+        .package-card ul li {
+            padding: 6px 0;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .package-card ul li::before {
+            content: '✦';
+            color: var(--rose-gold);
+        }
+        .package-card .btn-primary {
+            width: 100%;
+        }
+        .package-card.featured {
+            border-color: var(--rose-gold);
+            background: linear-gradient(135deg, var(--ivory), #fff5f2);
+            box-shadow: var(--shadow);
+        }
+        .package-card .badge {
+            position: absolute;
+            top: -12px;
+            right: -12px;
+            background: var(--rose-gold);
+            color: var(--white);
+            padding: 4px 16px;
+            border-radius: 30px;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        /* ───────────── TESTIMONIALS ───────────── */
+        .testimonials {
+            padding: 80px 0;
+        }
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 30px;
+        }
+        .testimonial-card {
+            padding: 30px;
+            background: var(--white);
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            border-left: 4px solid var(--rose-gold);
+            transition: var(--transition);
+        }
+        .testimonial-card:hover {
+            transform: translateY(-4px);
+        }
+        .testimonial-card .stars {
+            color: #fbbf24;
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+        }
+        .testimonial-card p {
+            font-style: italic;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+        .testimonial-card .author {
+            margin-top: 12px;
+            font-weight: 600;
+            color: var(--mauve);
+            font-family: var(--font-serif);
+        }
+
+        /* ───────────── BOOKING ───────────── */
+        .booking {
+            padding: 80px 0;
+            background: var(--white);
+        }
+        .booking-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 50px;
+            align-items: start;
+        }
+
+        .booking-form .form-group {
+            margin-bottom: 16px;
+        }
+        .booking-form label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 500;
+            margin-bottom: 4px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .booking-form input,
+        .booking-form select,
+        .booking-form textarea {
+            width: 100%;
+            padding: 14px 18px;
+            background: var(--bg);
+            border: 1.5px solid rgba(232, 180, 184, 0.2);
+            color: var(--text);
+            font-family: var(--font-sans);
+            font-size: 1rem;
+            border-radius: 12px;
+            transition: var(--transition);
+        }
+        .booking-form input:focus,
+        .booking-form select:focus,
+        .booking-form textarea:focus {
+            border-color: var(--rose-gold);
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(232, 180, 184, 0.1);
+        }
+        .booking-form textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .booking-info {
+            padding: 30px;
+            background: var(--bg);
+            border-radius: 16px;
+            border: 1px solid rgba(232, 180, 184, 0.15);
+        }
+        .booking-info h3 {
+            font-family: var(--font-serif);
+            font-size: 1.6rem;
+            color: var(--mauve);
+        }
+        .booking-info .detail {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 12px 0;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+        .booking-info .detail .emoji {
+            font-size: 1.3rem;
+        }
+
+        /* ───────────── BLOG ───────────── */
+        .blog {
+            padding: 80px 0;
+        }
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 30px;
+        }
+        .blog-card {
+            background: var(--white);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        .blog-card:hover {
+            transform: translateY(-6px);
+        }
+        .blog-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        .blog-card .content {
+            padding: 20px 24px;
+        }
+        .blog-card .content .date {
+            font-size: 0.75rem;
+            color: var(--rose-gold-dark);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .blog-card .content h4 {
+            font-family: var(--font-serif);
+            font-size: 1.1rem;
+            margin: 6px 0;
+        }
+        .blog-card .content p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        /* ───────────── CONTACT ───────────── */
+        .contact {
+            padding: 80px 0;
+            background: var(--white);
+        }
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 50px;
+        }
+        .contact-info .detail {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin: 12px 0;
+            font-size: 0.95rem;
+            color: var(--text-muted);
+        }
+        .contact-info .detail .emoji {
+            font-size: 1.4rem;
+        }
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 14px 18px;
+            background: var(--bg);
+            border: 1.5px solid rgba(232, 180, 184, 0.2);
+            color: var(--text);
+            font-family: var(--font-sans);
+            font-size: 1rem;
+            margin-bottom: 14px;
+            border-radius: 12px;
+            transition: var(--transition);
+        }
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            border-color: var(--rose-gold);
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(232, 180, 184, 0.1);
+        }
+        .contact-form textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        /* ───────────── WHATSAPP ───────────── */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #25D366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.2rem;
+            box-shadow: 0 10px 40px rgba(37, 211, 102, 0.3);
+            z-index: 999;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+        }
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+        }
+
+        /* ───────────── AI CHAT ───────────── */
+        .ai-chat-float {
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            background: var(--rose-gold);
+            color: var(--white);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            box-shadow: 0 10px 40px rgba(232, 180, 184, 0.3);
+            z-index: 999;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+        }
+        .ai-chat-float:hover {
+            transform: scale(1.1) rotate(-8deg);
+        }
+
+        /* ───────────── FOOTER ───────────── */
+        footer {
+            padding: 50px 0 30px 0;
+            background: var(--bg);
+            border-top: 1px solid rgba(232, 180, 184, 0.15);
+            text-align: center;
+        }
+        footer .logo {
+            font-size: 2rem;
+        }
+        footer .socials {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 16px 0;
+        }
+        footer .socials a {
+            font-size: 1.4rem;
+            transition: var(--transition);
+            opacity: 0.5;
+        }
+        footer .socials a:hover {
+            opacity: 1;
+            transform: translateY(-3px);
+        }
+        .footer-bottom {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            padding-top: 16px;
+            border-top: 1px solid rgba(232, 180, 184, 0.1);
+        }
+
+        /* ───────────── RESPONSIVE ───────────── */
+        @media (max-width: 992px) {
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+            .booking-grid {
+                grid-template-columns: 1fr;
+            }
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            .gallery-storybook {
+                grid-template-columns: 1fr;
+            }
+            .gallery-thumbs {
+                flex-direction: row;
+                overflow-x: auto;
+                max-height: none;
+                padding-bottom: 8px;
+            }
+            .gallery-thumbs .thumb {
+                min-width: 120px;
+                height: 80px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: rgba(252, 248, 246, 0.98);
+                padding: 30px;
+                gap: 16px;
+                text-align: center;
+                border-radius: 0 0 30px 30px;
+                box-shadow: 0 20px 60px rgba(0, 0, 0, 0.05);
+            }
+            .nav-links.open {
+                display: flex;
+            }
+            .nav-toggle {
+                display: flex;
+            }
+            nav {
+                padding: 12px 0;
+            }
+            .hero-content h1 {
+                font-size: 2.8rem;
+            }
+            .countdown {
+                gap: 14px;
+            }
+            .countdown .cd-item {
+                padding: 12px 16px;
+                min-width: 60px;
+            }
+            .countdown .cd-item .num {
+                font-size: 2rem;
+            }
+            .packages-grid {
+                grid-template-columns: 1fr;
+                max-width: 400px;
+                margin: 0 auto;
+            }
+            .about-values {
+                grid-template-columns: 1fr;
+            }
+            .container {
+                padding: 0 18px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-buttons .btn-primary,
+            .hero-buttons .btn-outline {
+                width: 100%;
+                text-align: center;
+            }
+            .gallery-thumbs .thumb {
+                min-width: 80px;
+                height: 60px;
+            }
+            .tl-h-item {
+                min-width: 160px;
+            }
+        }
+
+        /* ───────────── SCROLL ANIMATIONS ───────────── */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ───────────── AI CHAT MODAL ───────────── */
+        .ai-modal {
+            position: fixed;
+            bottom: 170px;
+            right: 30px;
+            width: 340px;
+            max-width: 90vw;
+            background: var(--white);
+            border-radius: 20px;
+            box-shadow: 0 20px 80px rgba(0, 0, 0, 0.15);
+            z-index: 998;
+            display: none;
+            overflow: hidden;
+            border: 1px solid rgba(232, 180, 184, 0.2);
+        }
+        .ai-modal.open {
+            display: block;
+            animation: slideUp 0.3s ease;
+        }
+        @keyframes slideUp {
+            0% {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .ai-modal .header {
+            padding: 16px 20px;
+            background: linear-gradient(135deg, var(--rose-gold), var(--mauve));
+            color: var(--white);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .ai-modal .header h4 {
+            font-family: var(--font-serif);
+            font-size: 1rem;
+        }
+        .ai-modal .header button {
+            background: none;
+            border: none;
+            color: var(--white);
+            font-size: 1.4rem;
+            cursor: pointer;
+        }
+        .ai-modal .body {
+            padding: 20px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        .ai-modal .body .msg {
+            padding: 10px 14px;
+            border-radius: 12px;
+            margin-bottom: 8px;
+            max-width: 85%;
+        }
+        .ai-modal .body .msg.ai {
+            background: var(--ivory);
+            color: var(--text);
+            border: 1px solid rgba(232, 180, 184, 0.15);
+        }
+        .ai-modal .body .msg.user {
+            background: var(--rose-gold);
+            color: var(--white);
+            margin-left: auto;
+        }
+        .ai-modal .footer {
+            padding: 12px 16px;
+            border-top: 1px solid rgba(232, 180, 184, 0.1);
+            display: flex;
+            gap: 10px;
+        }
+        .ai-modal .footer input {
+            flex: 1;
+            padding: 10px 14px;
+            border: 1.5px solid rgba(232, 180, 184, 0.2);
+            border-radius: 30px;
+            font-family: var(--font-sans);
+            font-size: 0.9rem;
+            outline: none;
+        }
+        .ai-modal .footer input:focus {
+            border-color: var(--rose-gold);
+        }
+        .ai-modal .footer button {
+            padding: 10px 20px;
+            background: var(--rose-gold);
+            color: var(--white);
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: var(--font-sans);
+            font-weight: 500;
+            transition: var(--transition);
+        }
+        .ai-modal .footer button:hover {
+            background: var(--mauve);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ─────── PETAL CONTAINER ─────── -->
+    <div id="petal-container"></div>
+
+    <!-- ─────── NAVIGATION ─────── -->
+    <nav id="navbar">
+        <div class="container nav-inner">
+            <a href="#" class="logo">The <span>Timeless</span> Vow</a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#packages">Packages</a></li>
+                <li><a href="#testimonials">Love Notes</a></li>
+                <li><a href="#blog">Blog</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="#booking" class="btn-primary">Book Now</a></li>
+            </ul>
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ─────── HERO ─────── -->
+    <section class="hero" id="home">
+        <video class="hero-video" autoplay muted loop playsinline>
+            <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4" />
+        </video>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <p class="tag">✦ Where Forever Begins ✦</p>
+            <h1>Begin Your <span class="highlight">Love Story</span></h1>
+            <p class="sub-text">Every love story is unique. Let us craft yours with elegance, passion, and timeless beauty.</p>
+
+            <!-- Countdown -->
+            <div class="countdown" id="countdown">
+                <div class="cd-item"><span class="num" id="cdDays">00</span><span class="label">Days</span></div>
+                <div class="cd-item"><span class="num" id="cdHours">00</span><span class="label">Hours</span></div>
+                <div class="cd-item"><span class="num" id="cdMinutes">00</span><span class="label">Minutes</span></div>
+                <div class="cd-item"><span class="num" id="cdSeconds">00</span><span class="label">Seconds</span></div>
+            </div>
+
+            <div class="hero-buttons">
+                <a href="#booking" class="btn-primary">Book Consultation</a>
+                <a href="#gallery" class="btn-outline">View Our Work</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─────── LOVE STORY SECTION ─────── -->
+    <section class="love-story">
+        <div class="container">
+            <p class="section-title" style="font-size:clamp(2rem,4vw,3rem);">Our Promise</p>
+            <div class="rose-line" style="margin:10px auto 30px auto;"></div>
+            <div class="love-story-grid">
+                <div class="love-card fade-up"><span class="emoji">💕</span><h4>Personalized</h4><p>Every detail reflects your unique love story.</p></div>
+                <div class="love-card fade-up"><span class="emoji">✨</span><h4>Luxurious</h4><p>Premium experiences with timeless elegance.</p></div>
+                <div class="love-card fade-up"><span class="emoji">🌹</span><h4>Romantic</h4><p>Creating moments that feel like a fairytale.</p></div>
+                <div class="love-card fade-up"><span class="emoji">💎</span><h4>Seamless</h4><p>Stress-free planning so you can enjoy every moment.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─────── ABOUT ─────── -->
+    <section class="about" id="about">
+        <div class="container about-grid">
+            <div class="about-image fade-up">
+                <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=800&q=80" alt="Wedding couple" />
+                <div class="floating-badge">
+                    <span>10+ Years</span>
+                    <p style="font-size:0.8rem;color:var(--text-muted);margin:0;">of Dream Weddings</p>
+                </div>
+            </div>
+            <div class="about-text fade-up">
+                <h3>The Timeless Vow</h3>
+                <h2>Where Dreams Become <span class="text-rose">Reality</span></h2>
+                <div class="rose-line"></div>
+                <p>We believe that every couple deserves a wedding that feels like a fairytale — intimate, elegant, and utterly unforgettable. With a passion for romance and an eye for perfection, we craft celebrations that are as unique as your love story.</p>
+                <p>From the first consultation to the final dance, we're here to guide, inspire, and create magic.</p>
+                <div class="about-values">
+                    <div class="val"><span class="dot"></span> 200+ Weddings Planned</div>
+                    <div class="val"><span class="dot"></span> 98% Client Satisfaction</div>
+                    <div class="val"><span class="dot"></span> Luxury Vendor Network</div>
+                    <div class="val"><span class="dot"></span> Global Destination Expertise</div>
+                </div>
+                <a href="#booking" class="btn-primary" style="margin-top:20px;">Meet Our Team</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─────── SERVICES (Horizontal Timeline) ─────── -->
+    <section class="services" id="services">
+        <div class="container">
+            <div class="services-header">
+                <p class="section-title">Our Services</p>
+                <h3 class="section-subtitle">Every Detail, <span class="text-rose">Perfected</span></h3>
+                <div class="rose-line"></div>
+                <p class="section-desc">Scroll through our curated services — each designed to bring your dream wedding to life.</p>
+            </div>
+            <div class="timeline-horizontal">
+                <div class="tl-h-item fade-up"><span class="icon">💍</span><span class="step">01</span><h4>Wedding Planning</h4><p>Full-service planning from engagement to honeymoon.</p></div>
+                <div class="tl-h-item fade-up"><span class="icon">✈️</span><span class="step">02</span><h4>Destination Weddings</h4><p>Exquisite weddings in the world's most romantic locations.</p></div>
+                <div class="tl-h-item fade-up"><span class="icon">🌺</span><span class="step">03</span><h4>Decoration</h4><p>Floral artistry and decor that transforms any venue.</p></div>
+                <div class="tl-h-item fade-up"><span class="icon">🍽️</span><span class="step">04</span><h4>Catering</h4><p>Gourmet menus crafted by award-winning chefs.</p></div>
+                <div class="tl-h-item fade-up"><span class="icon">📸</span><span class="step">05</span><h4>Photography</h4><p>Capturing your love story with timeless elegance.</p></div>
+                <div class="tl-h-item fade-up"><span class="icon">🎥</span><span class="step">06</span><h4>Videography</h4><p>Cinematic films that let you relive your day forever.</p></div>
+                <div class="tl-h-item fade-up"><span class="icon">💄</span><span class="step">07</span><h4>Makeup Artist</h4><p>Bridal beauty that enhances your natural radiance.</p></div>
+                <div class="tl-h-item fade-up"><span class="icon">🎨</span><span class="step">08</span><h4>Mehndi</h4><p>Intricate henna artistry for your pre-wedding celebrations.</p></div>
+                <div class="tl-h-item fade-up"><span class="icon">🎵</span><span class="step">09</span><h4>Music &amp; DJ</h4><p>Setting the perfect mood with live music and DJs.</p></div>
+                <div class="tl-h-item fade-up"><span class="icon">💌</span><span class="step">10</span><h4>Invitation Cards</h4><p>Custom-designed invitations that set the tone.</p></div>
+                <div class="tl-h-item fade-up"><span class="icon">🚗</span><span class="step">11</span><h4>Luxury Car</h4><p>Arrive in style with a fleet of luxury vehicles.</p></div>
+                <div class="tl-h-item fade-up"><span class="icon">🏛️</span><span class="step">12</span><h4>Venue Booking</h4><p>Exclusive access to the most stunning venues worldwide.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─────── GALLERY (Storybook) ─────── -->
+    <section class="gallery" id="gallery">
+        <div class="container">
+            <div class="services-header">
+                <p class="section-title">Our Gallery</p>
+                <h3 class="section-subtitle">Love Stories <span class="text-rose">Captured</span></h3>
+                <div class="rose-line"></div>
+                <p class="section-desc">A glimpse into the beauty, romance, and joy we create for our couples.</p>
+            </div>
+            <div class="gallery-storybook">
+                <div class="gallery-feature" id="featureImage">
+                    <img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=800&q=80" alt="Featured wedding" />
+                    <div class="caption">
+                        <h4 id="featureTitle">Golden Hour Vows</h4>
+                        <p id="featureDesc">A romantic sunset ceremony on the Amalfi Coast</p>
+                    </div>
+                </div>
+                <div class="gallery-thumbs" id="galleryThumbs">
+                    <div class="thumb active" data-img="https://images.unsplash.com/photo-1519741497674-611481863552?w=800&q=80" data-title="Golden Hour Vows" data-desc="A romantic sunset ceremony on the Amalfi Coast">
+                        <img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=300&q=80" alt="Thumbnail" />
+                    </div>
+                    <div class="thumb" data-img="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=800&q=80" data-title="Grand Ballroom Affair" data-desc="Opulent celebration with crystal chandeliers and florals">
+                        <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=300&q=80" alt="Thumbnail" />
+                    </div>
+                    <div class="thumb" data-img="https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?w=800&q=80" data-title="Rustic Elegance" data-desc="Intimate barn wedding with wildflowers and vintage charm">
+                        <img src="https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?w=300&q=80" alt="Thumbnail" />
+                    </div>
+                    <div class="thumb" data-img="https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=800&q=80" data-title="Beachside Serenade" data-desc="Barefoot vows with the ocean as witness">
+                        <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=300&q=80" alt="Thumbnail" />
+                    </div>
+                    <div class="thumb" data-img="https://images.unsplash.com/photo-1532712937440-253b6d6a76a3?w=800&q=80" data-title="Garden of Dreams" data-desc="Enchanted garden wedding with fairy lights and blooms">
+                        <img src="https://images.unsplash.com/photo-1532712937440-253b6d6a76a3?w=300&q=80" alt="Thumbnail" />
+                    </div>
+                    <div class="thumb" data-img="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?w=800&q=80" data-title="Winter Wonderland" data-desc="Magical snowy celebration with cozy elegance">
+                        <img src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?w=300&q=80" alt="Thumbnail" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─────── PACKAGES ─────── -->
+    <section class="packages" id="packages">
+        <div class="container">
+            <div class="packages-header">
+                <p class="section-title">Packages</p>
+                <h3 class="section-subtitle">Choose Your <span class="text-rose">Dream</span></h3>
+                <div class="rose-line"></div>
+                <p class="section-desc" style="margin:0 auto 30px auto;">Each package is crafted to offer the perfect balance of luxury, personalization, and value.</p>
+            </div>
+            <div class="packages-grid">
+                <div class="package-card fade-up">
+                    <div class="name">Silver</div>
+                    <div class="price">$3,500</div>
+                    <ul>
+                        <li>Pre-wedding Consultation</li>
+                        <li>Venue Selection Assistance</li>
+                        <li>Basic Decor Package</li>
+                        <li>Day-of Coordination</li>
+                        <li>Vendor Recommendations</li>
+                    </ul>
+                    <a href="#booking" class="btn-primary">Get Started</a>
+                </div>
+                <div class="package-card featured fade-up">
+                    <span class="badge">Most Popular</span>
+                    <div class="name">Gold</div>
+                    <div class="price">$6,500</div>
+                    <ul>
+                        <li>All Silver Features</li>
+                        <li>Full Decor &amp; Floral Design</li>
+                        <li>Photography (8 hours)</li>
+                        <li>Catering Coordination</li>
+                        <li>Rehearsal Dinner Planning</li>
+                        <li>Dedicated Wedding Planner</li>
+                    </ul>
+                    <a href="#booking" class="btn-primary">Get Started</a>
+                </div>
+                <div class="package-card fade-up">
+                    <div class="name">Platinum</div>
+                    <div class="price">$10,500</div>
+                    <ul>
+                        <li>All Gold Features</li>
+                        <li>Premium Venue Access</li>
+                        <li>Videography (Full Day)</li>
+                        <li>Live Music / DJ</li>
+                        <li>Luxury Car Service</li>
+                        <li>Guest Management &amp; RSVP</li>
+                    </ul>
+                    <a href="#booking" class="btn-primary">Get Started</a>
+                </div>
+                <div class="package-card fade-up">
+                    <div class="name">Royal</div>
+                    <div class="price">$18,500</div>
+                    <ul>
+                        <li>All Platinum Features</li>
+                        <li>Destination Wedding Planning</li>
+                        <li>Full Production Team</li>
+                        <li>Drone Coverage</li>
+                        <li>Custom Invitation Suite</li>
+                        <li>Honeymoon Planning</li>
+                    </ul>
+                    <a href="#booking" class="btn-primary">Get Started</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─────── TESTIMONIALS ─────── -->
+    <section class="testimonials" id="testimonials">
+        <div class="container">
+            <div class="services-header">
+                <p class="section-title">Love Notes</p>
+                <h3 class="section-subtitle">What Our Couples <span class="text-rose">Say</span></h3>
+                <div class="rose-line"></div>
+            </div>
+            <div class="testimonial-grid">
+                <div class="testimonial-card fade-up">
+                    <div class="stars">★★★★★</div>
+                    <p>"The Timeless Vow made our dream wedding a reality. Every detail was perfect — we couldn't have asked for a more magical day."</p>
+                    <div class="author">— Sarah &amp; Michael</div>
+                </div>
+                <div class="testimonial-card fade-up">
+                    <div class="stars">★★★★★</div>
+                    <p>"From the first meeting to the final farewell, the team was professional, creative, and so attentive. Our guests are still talking about it!"</p>
+                    <div class="author">— Jessica &amp; David</div>
+                </div>
+                <div class="testimonial-card fade-up">
+                    <div class="stars">★★★★★</div>
+                    <p>"Planning a destination wedding from abroad was stressful, but they handled everything flawlessly. It was the most beautiful day of our lives."</p>
+                    <div class="author">— Emily &amp; James</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─────── BLOG ─────── -->
+    <section class="blog" id="blog">
+        <div class="container">
+            <div class="services-header">
+                <p class="section-title">Our Blog</p>
+                <h3 class="section-subtitle">Wedding <span class="text-rose">Inspiration</span></h3>
+                <div class="rose-line"></div>
+            </div>
+            <div class="blog-grid">
+                <div class="blog-card fade-up">
+                    <img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=600&q=80" alt="Blog" />
+                    <div class="content">
+                        <span class="date">December 10, 2026</span>
+                        <h4>10 Trends for 2027 Weddings</h4>
+                        <p>From sustainable florals to immersive experiences — discover what's shaping the future of weddings.</p>
+                    </div>
+                </div>
+                <div class="blog-card fade-up">
+                    <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=600&q=80" alt="Blog" />
+                    <div class="content">
+                        <span class="date">November 28, 2026</span>
+                        <h4>Destination Wedding Guide</h4>
+                        <p>Everything you need to know about planning a dream wedding in Italy, Greece, or the Caribbean.</p>
+                    </div>
+                </div>
+                <div class="blog-card fade-up">
+                    <img src="https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?w=600&q=80" alt="Blog" />
+                    <div class="content">
+                        <span class="date">November 15, 2026</span>
+                        <h4>Bridal Beauty Essentials</h4>
+                        <p>Our top tips for looking radiant on your big day — from skincare to makeup and everything in between.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─────── BOOKING ─────── -->
+    <section class="booking" id="booking">
+        <div class="container booking-grid">
+            <div class="booking-form fade-up">
+                <p class="section-title" style="font-size:clamp(1.8rem,3vw,2.6rem);">Begin Your Story</p>
+                <h3 class="section-subtitle" style="font-size:1.4rem;">Let's Create <span class="text-rose">Magic</span></h3>
+                <div class="rose-line"></div>
+                <p style="color:var(--text-muted);margin-bottom:20px;">Fill in the details and we'll reach out within 24 hours to start planning your dream wedding.</p>
+
+                <form id="bookingForm">
+                    <div class="form-group">
+                        <label>Your Names</label>
+                        <input type="text" placeholder="e.g., Sarah &amp; Michael" required />
+                    </div>
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" placeholder="hello@example.com" required />
+                    </div>
+                    <div class="form-group">
+                        <label>Phone Number</label>
+                        <input type="tel" placeholder="+44 7700 123 456" />
+                    </div>
+                    <div class="form-group">
+                        <label>Event Type</label>
+                        <select>
+                            <option value="">Select an option</option>
+                            <option>Wedding Ceremony</option>
+                            <option>Reception</option>
+                            <option>Engagement Party</option>
+                            <option>Destination Wedding</option>
+                            <option>Rehearsal Dinner</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Guest Count</label>
+                        <input type="number" placeholder="Approximate number of guests" />
+                    </div>
+                    <div class="form-group">
+                        <label>Preferred Date</label>
+                        <input type="date" id="weddingDate" />
+                    </div>
+                    <div class="form-group">
+                        <label>Your Vision</label>
+                        <textarea placeholder="Tell us about your dream wedding..."></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary" style="width:100%;">Send Inquiry →</button>
+                </form>
+            </div>
+
+            <div class="booking-info fade-up">
+                <h3>Your Wedding <span class="text-rose">Checklist</span></h3>
+                <div class="rose-line"></div>
+                <p style="color:var(--text-muted);margin-bottom:16px;">Stay organized with our curated timeline and planning tools.</p>
+
+                <div style="background:var(--white);border-radius:12px;padding:16px;margin-bottom:16px;box-shadow:var(--shadow);">
+                    <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid rgba(232,180,184,0.1);">
+                        <span>📋 Venue Selected</span>
+                        <span style="color:var(--rose-gold);">✓</span>
+                    </div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid rgba(232,180,184,0.1);">
+                        <span>💐 Florist Booked</span>
+                        <span style="color:var(--rose-gold);">✓</span>
+                    </div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid rgba(232,180,184,0.1);">
+                        <span>📸 Photographer Hired</span>
+                        <span style="color:var(--text-muted);">◌</span>
+                    </div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid rgba(232,180,184,0.1);">
+                        <span>🎵 Entertainment Booked</span>
+                        <span style="color:var(--text-muted);">◌</span>
+                    </div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;">
+                        <span>🍽️ Catering Confirmed</span>
+                        <span style="color:var(--text-muted);">◌</span>
+                    </div>
+                </div>
+
+                <div style="background:var(--white);border-radius:12px;padding:16px;box-shadow:var(--shadow);">
+                    <h4 style="font-family:var(--font-serif);font-size:1rem;color:var(--mauve);">📊 Budget Tracker</h4>
+                    <div style="margin-top:8px;">
+                        <div style="display:flex;justify-content:space-between;font-size:0.85rem;">
+                            <span>Spent</span>
+                            <span style="color:var(--mauve);font-weight:600;">$4,200</span>
+                        </div>
+                        <div style="display:flex;justify-content:space-between;font-size:0.85rem;">
+                            <span>Remaining</span>
+                            <span style="color:var(--rose-gold-dark);font-weight:600;">$3,800</span>
+                        </div>
+                        <div style="width:100%;height:6px;background:var(--ivory);border-radius:10px;margin-top:6px;overflow:hidden;">
+                            <div style="width:52%;height:100%;background:linear-gradient(90deg,var(--rose-gold),var(--mauve));border-radius:10px;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="margin-top:16px;">
+                    <div class="detail"><span class="emoji">📍</span> 42 Love Lane, London, UK</div>
+                    <div class="detail"><span class="emoji">📞</span> +44 7700 987 654</div>
+                    <div class="detail"><span class="emoji">✉️</span> hello@thetimelessvow.com</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─────── CONTACT ─────── -->
+    <section class="contact" id="contact">
+        <div class="container contact-grid">
+            <div class="contact-info fade-up">
+                <p class="section-title" style="font-size:clamp(1.8rem,3vw,2.6rem);">Get in Touch</p>
+                <h3 class="section-subtitle" style="font-size:1.4rem;">We'd Love to Hear <span class="text-rose">From You</span></h3>
+                <div class="rose-line"></div>
+                <p style="color:var(--text-muted);margin-bottom:20px;">Reach out and let's begin crafting your dream wedding together.</p>
+                <div class="detail"><span class="emoji">📍</span> 42 Love Lane, London, UK</div>
+                <div class="detail"><span class="emoji">📞</span> +44 7700 987 654</div>
+                <div class="detail"><span class="emoji">✉️</span> hello@thetimelessvow.com</div>
+                <div style="margin-top:24px;">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2483.485729824685!2d-0.1277582!3d51.5072178!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x487604c7f2b5b6a1%3A0x6b6e7a8f5c8f9a7d!2sLondon!5e0!3m2!1sen!2suk!4v1700000000000" width="100%" height="180" style="border:0;border-radius:12px;filter:grayscale(0.2);" allowfullscreen></iframe>
+                </div>
+            </div>
+            <div class="contact-form fade-up">
+                <h4 style="font-family:var(--font-serif);font-size:1.4rem;color:var(--mauve);margin-bottom:16px;">Send a Love Note</h4>
+                <form id="contactForm">
+                    <input type="text" placeholder="Your Name" required />
+                    <input type="email" placeholder="Email Address" required />
+                    <input type="tel" placeholder="Phone Number" />
+                    <textarea placeholder="Tell us about your dream wedding..."></textarea>
+                    <button type="submit" class="btn-primary" style="width:100%;">Send Message →</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─────── FOOTER ─────── -->
+    <footer>
+        <div class="container">
+            <div class="logo">The <span>Timeless</span> Vow</div>
+            <p style="color:var(--text-muted);font-style:italic;font-family:var(--font-serif);">"Where Forever Begins"</p>
+            <div class="socials">
+                <a href="#">💕</a>
+                <a href="#">📷</a>
+                <a href="#">📘</a>
+                <a href="#">🐦</a>
+                <a href="#">🎥</a>
+            </div>
+            <div class="footer-bottom">
+                <span>© 2026 The Timeless Vow — Dream Wedding Planning</span>
+                <span style="font-size:0.8rem;color:var(--text-muted);">⚡ Admin Dashboard | ✨ AI Wedding Planner</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ─────── WHATSAPP FLOAT ─────── -->
+    <a href="https://wa.me/447700987654" target="_blank" class="whatsapp-float" aria-label="Chat on WhatsApp">💬</a>
+
+    <!-- ─────── AI CHAT FLOAT ─────── -->
+    <button class="ai-chat-float" id="aiChatToggle" aria-label="AI Wedding Planner">🤖</button>
+
+    <!-- ─────── AI CHAT MODAL ─────── -->
+    <div class="ai-modal" id="aiModal">
+        <div class="header">
+            <h4>💕 AI Wedding Planner</h4>
+            <button id="aiClose">✕</button>
+        </div>
+        <div class="body" id="aiMessages">
+            <div class="msg ai">👋 Hello, love! I'm your AI Wedding Planner. Tell me your vision and I'll suggest the perfect vendors and ideas for your dream wedding.</div>
+        </div>
+        <div class="footer">
+            <input type="text" id="aiInput" placeholder="Ask me anything..." />
+            <button id="aiSend">Send</button>
+        </div>
+    </div>
+
+    <!-- ─────── JAVASCRIPT ─────── -->
+    <script>
+        // ─── NAV ───
+        const navbar = document.getElementById('navbar');
+        const navToggle = document.getElementById('navToggle');
+        const navLinks = document.getElementById('navLinks');
+
+        window.addEventListener('scroll', () => {
+            navbar.classList.toggle('scrolled', window.scrollY > 60);
+        });
+
+        navToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('open');
+        });
+
+        // ─── COUNTDOWN ───
+        function updateCountdown() {
+            const target = new Date('June 15, 2027 18:00:00').getTime();
+            const now = new Date().getTime();
+            const diff = target - now;
+
+            if (diff > 0) {
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+                document.getElementById('cdDays').textContent = String(days).padStart(2, '0');
+                document.getElementById('cdHours').textContent = String(hours).padStart(2, '0');
+                document.getElementById('cdMinutes').textContent = String(minutes).padStart(2, '0');
+                document.getElementById('cdSeconds').textContent = String(seconds).padStart(2, '0');
+            }
+        }
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        // ─── GALLERY STORYBOOK ───
+        const thumbs = document.querySelectorAll('.gallery-thumbs .thumb');
+        const featureImg = document.querySelector('.gallery-feature img');
+        const featureTitle = document.getElementById('featureTitle');
+        const featureDesc = document.getElementById('featureDesc');
+
+        thumbs.forEach(thumb => {
+            thumb.addEventListener('click', () => {
+                thumbs.forEach(t => t.classList.remove('active'));
+                thumb.classList.add('active');
+                featureImg.src = thumb.dataset.img;
+                featureTitle.textContent = thumb.dataset.title;
+                featureDesc.textContent = thumb.dataset.desc;
+            });
+        });
+
+        // ─── AI CHAT ───
+        const chatToggle = document.getElementById('aiChatToggle');
+        const aiModal = document.getElementById('aiModal');
+        const aiClose = document.getElementById('aiClose');
+        const aiSend = document.getElementById('aiSend');
+        const aiInput = document.getElementById('aiInput');
+        const aiMessages = document.getElementById('aiMessages');
+
+        const aiResponses = {
+            'venue': '🌟 I recommend Villa Bellissima in Tuscany — it has stunning views, a chapel on-site, and accommodates up to 150 guests.',
+            'flower': '🌸 For a romantic feel, try peonies and roses in blush and ivory tones. They symbolize love and elegance!',
+            'photographer': '📸 Our top pick is Elena Voss Photography — she captures authentic emotion with a timeless, editorial style.',
+            'catering': '🍽️ We love working with The Gourmet Table — they offer bespoke menus with farm-to-table ingredients and exquisite presentation.',
+            'music': '🎵 The Velvet Strings quartet provides elegant live music for ceremonies, and DJ Vibe keeps the energy high for receptions.',
+            'budget': '💰 For a stunning wedding, we recommend allocating 30% to venue, 20% to catering, 15% to photography, and 10% to decor.',
+            'guest': '👥 We can set up an RSVP system, seating chart, and guest list management through our portal. It makes planning stress-free!',
+            'default': '💕 That\'s a wonderful idea! We have amazing vendors who can bring your vision to life. Would you like me to suggest some options?'
+        };
+
+        function getAIResponse(input) {
+            const lower = input.toLowerCase();
+            if (lower.includes('venue') || lower.includes('location')) return aiResponses.venue;
+            if (lower.includes('flower') || lower.includes('decor')) return aiResponses.flower;
+            if (lower.includes('photograph') || lower.includes('photo')) return aiResponses.photographer;
+            if (lower.includes('cater') || lower.includes('food')) return aiResponses.catering;
+            if (lower.includes('music') || lower.includes('dj')) return aiResponses.music;
+            if (lower.includes('budget') || lower.includes('cost')) return aiResponses.budget;
+            if (lower.includes('guest') || lower.includes('rsvp')) return aiResponses.guest;
+            return aiResponses.default;
+        }
+
+        function addMessage(text, sender) {
+            const div = document.createElement('div');
+            div.className = `msg ${sender}`;
+            div.textContent = text;
+            aiMessages.appendChild(div);
+            aiMessages.scrollTop = aiMessages.scrollHeight;
+        }
+
+        function handleAI() {
+            const input = aiInput.value.trim();
+            if (!input) return;
+            addMessage(input, 'user');
+            aiInput.value = '';
+            setTimeout(() => {
+                const response = getAIResponse(input);
+                addMessage(response, 'ai');
+            }, 600);
+        }
+
+        chatToggle.addEventListener('click', () => {
+            aiModal.classList.toggle('open');
+        });
+
+        aiClose.addEventListener('click', () => {
+            aiModal.classList.remove('open');
+        });
+
+        aiSend.addEventListener('click', handleAI);
+        aiInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') handleAI();
+        });
+
+        // ─── CURSOR PETALS ───
+        const petalContainer = document.getElementById('petal-container');
+        const petalEmojis = ['🌸', '🌺', '🌹', '✨', '💕', '🌷', '🌻'];
+
+        document.addEventListener('mousemove', (e) => {
+            const petal = document.createElement('div');
+            petal.className = 'petal';
+            petal.textContent = petalEmojis[Math.floor(Math.random() * petalEmojis.length)];
+            const x = e.clientX + (Math.random() - 0.5) * 20;
+            const y = e.clientY + (Math.random() - 0.5) * 20;
+            petal.style.left = x + 'px';
+            petal.style.top = y + 'px';
+            petal.style.setProperty('--tx', (Math.random() - 0.5) * 120 + 'px');
+            petal.style.setProperty('--ty', (Math.random() - 0.5) * 120 - 60 + 'px');
+            petal.style.fontSize = (0.8 + Math.random() * 1.2) + 'rem';
+            petalContainer.appendChild(petal);
+            setTimeout(() => petal.remove(), 3000);
+        });
+
+        // ─── SCROLL ANIMATIONS ───
+        const fadeElements = document.querySelectorAll('.fade-up');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.12 });
+        fadeElements.forEach(el => observer.observe(el));
+
+        // ─── SET MIN DATE ───
+        const dateInput = document.getElementById('weddingDate');
+        const today = new Date().toISOString().split('T')[0];
+        dateInput.setAttribute('min', today);
+        dateInput.value = today;
+
+        // ─── FORM SUBMITS ───
+        document.getElementById('bookingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('💕 Thank you for choosing The Timeless Vow! Our team will reach out within 24 hours to start planning your dream wedding. We can\'t wait to create magic with you! ✨');
+            this.reset();
+        });
+
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('🌹 Thank you for reaching out! We\'ll respond within 24 hours. Your love story matters to us.');
+            this.reset();
+        });
+
+        // ─── SMOOTH SCROLL ───
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    e.preventDefault();
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    navLinks.classList.remove('open');
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
